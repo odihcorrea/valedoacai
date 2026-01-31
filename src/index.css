@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+/* --- ATIVADOR DO MODO ESCURO (CRUCIAL) --- */
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- PALETA BASEADA NA LOGO --- */
+  
+  /* Roxo Profundo (Fundo principal Dark / Textos e Sidebar Light) */
+  --color-brand-dark: #2E0249;
+  
+  /* Roxo Vibrante (Botões / Destaques) */
+  --color-brand-primary: #570A57;
+  
+  /* Magenta (Acentos / Hover) */
+  --color-brand-accent: #A91079;
+  
+  /* Amarelo Ouro (Detalhes / Ícones no Dark Mode) */
+  --color-brand-gold: #FFD369;
+  
+  /* Cores de Superfície (Fundos) */
+  --color-surface-light: #FFFFFF;
+  --color-bg-light: #F3E5F5; /* Lilás bem clarinho */
+  
+  --color-surface-dark: #1F1D36; /* Roxo acinzentado (Cards no Dark) */
+  --color-bg-dark: #0F0518;      /* Açaí quase preto (Fundo no Dark) */
+}
+
+/* Configuração Global */
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  @apply transition-colors duration-300;
+}
+
+/* --- ESTILOS PADRÃO (LIGHT) --- */
+body {
+  background-color: var(--color-bg-light);
+  color: #1f2937; /* Cinza escuro */
+}
+
+/* --- ESTILOS DARK MODE (Override) --- */
+.dark body {
+  background-color: var(--color-bg-dark);
+  color: #e5e7eb; /* Cinza claro */
+}
+
+/* Scrollbar personalizada para combinar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-primary/50 rounded-full hover:bg-brand-primary;
+}
